@@ -38,7 +38,7 @@ pixels = new Pixel[c][r];
 
         // 3. Iterate through the array and initialize each element to a new pixel.
 for(int i = 0; i < pixels.length; i++) {
-	for(int j = 0; j < pixels[i].length; i++) {
+	for(int j = 0; j < pixels[i].length; j++) {
 		pixels[i][j] = new Pixel(i*pixelWidth, j*pixelHeight);
 	}
 }
@@ -65,6 +65,16 @@ for(int i = 0; i < pixels.length; i++) {
         // 4. Iterate through the array.
         //    For every pixel in the list, fill in a rectangle using the pixel's color.
         //    Then, use drawRect to add a grid pattern to your display.
+    	for (int  i = 0; i < pixels.length; i++) {
+    		for(int j = 0; j < pixels[i].length; j++) {
+    			Pixel p = pixels[i][j];
+    			g.setColor(p.color);
+    			g.fillRect(p.x, p.y, pixelWidth, pixelHeight);
+    			g.setColor(Color.BLACK);
+    			g.drawRect(p.x, p.y, pixelWidth, pixelWidth);
+    			
+    		}
+    	}
 
     }
 }
